@@ -86,17 +86,33 @@ TEST(TDynamicVector, assign_operator_change_vector_size)
 	TDynamicVector<int> v2(3);
 	ASSERT_NO_THROW(v1 = v2);
 }
+TEST(TDynamicVector, can_use_at_method)
+{
+	TDynamicVector<int> v(3);
+	v.at(0) = 10;
+	v.at(1) = 20;
+
+	EXPECT_EQ(10, v.at(0));
+	EXPECT_EQ(20, v.at(1));
+
+	ASSERT_ANY_THROW(v.at(3));
+}
 
 TEST(TDynamicVector, can_assign_vectors_of_different_size)
 {
-	TDynamicVector<int> v1(4);
-	TDynamicVector<int> v2(3);
-	v1[0] = 1;
-	v2[0] = 2;
-	v1 = v2;
+	TDynamicVector<int> v1(4), v2(3);
+	
+	v2[0] = 2; v2[1] = 4; v2[2] = 6;
+
+	v1 = v2; 
 
 	EXPECT_EQ(v1.size(), v2.size());
-	EXPECT_EQ(v1[0], v2[0]);
+	
+	EXPECT_EQ(v1[0], 2);
+	EXPECT_EQ(v1[1], 4);
+	EXPECT_EQ(v1[2], 6);
+
+	EXPECT_NE(&v1[0], &v2[0]);
 }
 
 TEST(TDynamicVector, compare_equal_vectors_return_true)

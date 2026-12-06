@@ -157,3 +157,21 @@ TEST(TDynamicMatrix, cant_subtract_matrixes_with_not_equal_size)
 	TDynamicMatrix<int> m2(3);
 	ASSERT_ANY_THROW(m1 - m2);
 }
+
+TEST(TDynamicMatrix, can_multiply_matrices_with_equal_size)
+{
+	TDynamicMatrix<int> m1(2), m2(2);
+	m1[0][0] = 1; m1[0][1] = 2; m1[1][0] = 3;
+	m2[0][0] = 4; m2[0][1] = 5; m2[1][0] = 6;
+
+	TDynamicMatrix<int> expected(2);
+	expected[0][0] = 4; expected[0][1] = 17; expected[1][0] = 18;
+
+	EXPECT_EQ((m1 * m2), expected);
+}
+
+TEST(TDynamicMatrix, cant_multiply_matrices_with_no_equal_size)
+{
+	TDynamicMatrix<int> m1(2), m2(3);
+	ASSERT_ANY_THROW(m1 * m2);
+}

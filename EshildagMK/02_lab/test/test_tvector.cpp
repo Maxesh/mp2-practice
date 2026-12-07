@@ -84,7 +84,8 @@ TEST(TDynamicVector, assign_operator_change_vector_size)
 {
 	TDynamicVector<int> v1(4);
 	TDynamicVector<int> v2(3);
-	ASSERT_NO_THROW(v1 = v2);
+	v2 = v1;
+	EXPECT_EQ(v1.size(), v2.size());
 }
 TEST(TDynamicVector, can_use_at_method)
 {
@@ -217,7 +218,7 @@ TEST(TDynamicVector, can_multiply_vectors_with_equal_size)
 	EXPECT_EQ(v1 * v2, 28);
 }
 
-TEST(TDynamicVector, cant_multiply_vectors_with_not_equal_size)
+TEST(TDynamicVector, cant_multiply_vectors_with_not_equal_size) //*
 {
 	TDynamicVector<int> v1(3);
 	TDynamicVector<int> v2(4);

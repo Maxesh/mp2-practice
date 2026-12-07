@@ -22,6 +22,8 @@ include_directories("${MP2_INCLUDE}" gtest)
 # BUILD
 add_subdirectory(src)
 add_subdirectory(samples)
+add_definitions(-DGTEST_LANG_CXX11=1)
+#
 add_subdirectory(gtest)
 add_subdirectory(test)
 
